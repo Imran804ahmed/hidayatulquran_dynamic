@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { GONE_PATHS } from "@/config/redirects";
+import { IS_STAGING, SITE } from "@/config/site";
 
 /**
  * Runs before routing:
@@ -11,9 +12,18 @@ import { GONE_PATHS } from "@/config/redirects";
  * Authentication is NOT decided here; every portal page and action checks the session itself.
  */
 export function proxy(request: NextRequest) {
-  const canonicalHost = process.env.CANONICAL_HOST; // e.g. www.hidayatulquran.com
-  const host = request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? "";
-  const proto = request.headers.get("x-forwarded-proto") ?? request.nextUrl.protocol.replace(":", "");
+  const canonicalHost = !IS_STAGING
+    ? process.env.CANONICAL_HOST?.trim() ||
+      (process.env.NODE_ENV === "production" ? new URL(SITE.url).host : "")
+    : "";
+  const host = (request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? "")
+    .split(",")[0]
+    .trim()
+    .toLowerCase();
+  const proto = (request.headers.get("x-forwarded-proto") ?? request.nextUrl.protocol.replace(":", ""))
+    .split(",")[0]
+    .trim()
+    .toLowerCase();
   if (canonicalHost && (host !== canonicalHost || proto !== "https")) {
     const url = new URL(request.nextUrl.pathname + request.nextUrl.search, `https://${canonicalHost}`);
     return NextResponse.redirect(url, 301);

@@ -103,7 +103,9 @@ Import alias: `@/*` → `src/*` (for example `@/lib/seo`, `@/components/ui/SiteI
 
 All settings are environment variables — see [.env.example](.env.example). Required in
 production: `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `SMTP_*`, `MAIL_FROM`,
-`PUBLIC_SITE_URL`. Recommended: `CANONICAL_HOST`, `TRUST_PROXY=1`. Never commit `.env*` files.
+`PUBLIC_SITE_URL`. Production requests default to the canonical host in `src/config/site.ts`;
+`CANONICAL_HOST` can override it. Recommended: `TRUST_PROXY=1` behind a reverse proxy. Never
+commit `.env*` files.
 
 ## Deployment
 

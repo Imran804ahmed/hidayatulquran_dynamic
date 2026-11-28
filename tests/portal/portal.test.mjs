@@ -223,11 +223,13 @@ test("old .html URLs redirect permanently (301) to the clean URLs", async () => 
   const explore = await get("/explore");
   assert.equal(explore.status, 301);
   assert.equal(new URL(explore.headers.get("location"), BASE).pathname, "/courses");
-  for (const demo of ["/blog.html", "/inner-page.html", "/portfolio-details.html"]) assert.equal((await get(demo)).status, 301);
+  for (const demo of ["/blog.html", "/inner-page.html", "/portfolio-details.html"]) assert.equal((await get(demo)).status, 410);
   assert.equal((await get("/robots.txt")).status, 200);
   const sitemap = await (await get("/sitemap.xml")).text();
   assert.ok(!sitemap.includes(".html"), "sitemap must list clean URLs only");
-  assert.equal((sitemap.match(/<url>/g) ?? []).length, 18);
+  assert.equal((sitemap.match(/<url>/g) ?? []).length, 27);
+  assert.ok(!sitemap.includes("/social-platforms"), "noindex pages must not appear in the sitemap");
+  assert.ok(!sitemap.includes("/registration/confirmation"), "noindex pages must not appear in the sitemap");
 });
 
 test("public pages keep their titles and structured data (canonical now on the clean URL)", async () => {

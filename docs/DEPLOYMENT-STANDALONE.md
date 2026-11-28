@@ -21,7 +21,8 @@ in this folder and fill it in. Use the **new** (rotated) database and SMTP passw
 
 Required: `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `SMTP_HOST`, `SMTP_PORT`,
 `SMTP_USER`, `SMTP_PASSWORD`, `MAIL_FROM`, `PUBLIC_SITE_URL`, `NODE_ENV=production`.
-Recommended: `CANONICAL_HOST=www.hidayatulquran.com`, `TRUST_PROXY=1` (behind Hostinger/nginx),
+Optional: `CANONICAL_HOST=www.hidayatulquran.com` to override the production host in `SITE.url`.
+Production defaults to that canonical host. Set `TRUST_PROXY=1` behind Hostinger/nginx.
 `PORT` (default 3000), `HOSTNAME=0.0.0.0` if the host needs it.
 
 ## 2. Database (first deployment only)

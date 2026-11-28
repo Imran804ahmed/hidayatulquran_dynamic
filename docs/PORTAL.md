@@ -76,7 +76,8 @@ The portal needs a server (sessions, database, Server Actions), so the app now r
   The copies of the PHP files under `public/forms/` were removed: a Node server would
   otherwise serve their source code (including the passwords) as downloadable files.
 - The two React forms now send a `submission_id` so a network retry cannot create duplicates.
-- `src/proxy.ts` replaces the `.htaccess` HTTPS/`www` redirect (`CANONICAL_HOST`) and blocks
+- `src/proxy.ts` replaces the `.htaccess` HTTPS/`www` redirect (production defaults to the host in
+  `SITE.url`; `CANONICAL_HOST` can override it) and blocks
   cross-site POSTs.
 - A global 404 page in the website style replaces Apache's default 404.
 - The static-export leftovers (`out/`, `scripts/postbuild.mjs`, `serve.json`) and the legacy HTML/PHP files were removed from the repository (Nov 2026 restructure; a full copy is kept outside the repo, see README).
@@ -190,7 +191,8 @@ npm run dev                          # http://localhost:3000/adminportal
 
 ### Environment variables
 See `.env.example`. Required: `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `SMTP_*`,
-`MAIL_FROM`, `PUBLIC_SITE_URL`. Recommended: `CANONICAL_HOST`, `TRUST_PROXY=1` behind a proxy.
+`MAIL_FROM`, `PUBLIC_SITE_URL`. Optional: `CANONICAL_HOST` to override the production canonical
+host; production otherwise uses the host in `SITE.url`. Set `TRUST_PROXY=1` behind a proxy.
 Use the **rotated** database and SMTP passwords.
 
 ### Build and start
