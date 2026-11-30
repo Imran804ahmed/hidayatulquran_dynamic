@@ -5,7 +5,7 @@ export const SITE = {
   url: "https://www.hidayatulquran.com",
   logo: "/assets/img/hidayatulquran-logo.png",
   email: "info@hidayatulquran.com",
-  phone: { pk: "+923365398542", uk: "+447376282389" },
+  phone: { pk: "+923365398542" },
   whatsappNumber: "923365398542",
 } as const;
 

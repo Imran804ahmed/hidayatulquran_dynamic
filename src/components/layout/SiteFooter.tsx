@@ -73,9 +73,6 @@ export default function SiteFooter() {
               <a href={`tel:${SITE.phone.pk}`}><i className="bi bi-telephone" aria-hidden="true"></i> +92 336 5398542</a>
             </li>
             <li>
-              <a href={`tel:${SITE.phone.uk}`}><i className="bi bi-telephone" aria-hidden="true"></i> +44 7376 282389</a>
-            </li>
-            <li>
               <a href={`mailto:${SITE.email}`}><i className="bi bi-envelope" aria-hidden="true"></i> {SITE.email}</a>
             </li>
             <li>

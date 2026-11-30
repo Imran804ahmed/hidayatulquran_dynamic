@@ -24,8 +24,6 @@ export default function ContactSection() {
                   <h3>Call Us</h3>
                   <p>
                     <a href="tel:+923365398542" aria-label="Call +92 336 5398542">+92 336 5398542</a>
-                    <br />
-                    <a href="tel:+447376282389" aria-label="Call +44 7376282389">+44 7376282389</a>
                   </p>
                 </div>
               </div>

@@ -39,11 +39,6 @@ const BASE_COUNTRIES = {
         <strong>Free trial class available — no payment required.</strong>
       </>,
     ],
-    contactLine: <>
-      <i className="bi bi-telephone-fill" style={{ color: "#082c4c" }}></i>
-      {" "}UK Contact:{" "}
-      <strong>+44 7376 282389</strong>
-    </>,
     whyHeading: "Why UK Muslims Choose HidayatulQuran",
     why: [
       <>
@@ -171,7 +166,7 @@ const BASE_COUNTRIES = {
       },
       {
         "q": "How do I enroll for UK online Quran classes?",
-        "a": "Message us on WhatsApp at +44 7376 282389 or fill in the registration form. We will arrange your free trial class within 24 hours and assign a tutor that fits your preferred time slot."
+        "a": "Message us on WhatsApp or fill in the registration form. We will arrange your free trial class within 24 hours and assign a tutor that fits your preferred time slot."
       }
     ],
     serviceSchema: {
@@ -181,19 +176,7 @@ const BASE_COUNTRIES = {
       "provider": {
         "@type": "EducationalOrganization",
         "name": "HidayatulQuran Academy",
-        "url": "https://www.hidayatulquran.com",
-        "telephone": "+44-7376282389",
-        "contactPoint": {
-          "@type": "ContactPoint",
-          "telephone": "+44-7376282389",
-          "contactType": "customer service",
-          "areaServed": "GB",
-          "availableLanguage": [
-            "English",
-            "Urdu",
-            "Arabic"
-          ]
-        }
+        "url": "https://www.hidayatulquran.com"
       },
       "areaServed": {
         "@type": "Country",
@@ -270,7 +253,7 @@ const BASE_COUNTRIES = {
         "name": "How do I enroll in online Quran classes in the UK?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Message us on WhatsApp at +44 7376 282389 or fill in the registration form. We will arrange your free trial class within 24 hours and assign a tutor matching your preferred time slot."
+          "text": "Message us on WhatsApp or fill in the registration form. We will arrange your free trial class within 24 hours and assign a tutor matching your preferred time slot."
         }
       }
     ],

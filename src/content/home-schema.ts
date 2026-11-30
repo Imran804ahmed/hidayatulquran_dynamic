@@ -24,15 +24,6 @@ export const organizationSchema = {
         "Urdu",
         "Arabic"
       ]
-    },
-    {
-      "@type": "ContactPoint",
-      "telephone": "+44-7376282389",
-      "contactType": "customer service",
-      "areaServed": "GB",
-      "availableLanguage": [
-        "English"
-      ]
     }
   ],
   "email": "info@hidayatulquran.com",
