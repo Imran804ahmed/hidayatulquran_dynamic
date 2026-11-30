@@ -12,17 +12,20 @@ export default function CourseCard({
   course,
   headingLevel = 3,
   showRegister = false,
+  eager = false,
 }: {
   course: CatalogCourse;
   headingLevel?: 2 | 3;
   showRegister?: boolean;
+  /** Load the artwork immediately (for the card that is the largest above-the-fold image). */
+  eager?: boolean;
 }) {
   const Heading = headingLevel === 2 ? "h2" : "h3";
   return (
     <article className={styles.card}>
       <div className={styles.frame}>
         <div className={styles.media}>
-          <SiteImage src={course.image} alt="" className={styles.image} sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 380px" />
+          <SiteImage src={course.image} alt="" className={styles.image} sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 380px" loading={eager ? "eager" : undefined} />
         </div>
         <p className={styles.level}>
           <i className="bi bi-bar-chart-fill" aria-hidden="true"></i>

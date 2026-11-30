@@ -256,3 +256,10 @@ test("public pages keep their titles and structured data (canonical now on the c
     assert.equal(ldTags(html), ldTags(legacy), `${url} JSON-LD blocks`);
   }
 });
+
+test("public site keeps smooth in-page scrolling without animating route changes (Next 16)", async () => {
+  // site.css sets `scroll-behavior: smooth` on <html>; without this attribute Next.js 16 animates
+  // the scroll-to-top on every page navigation (and warns in the console).
+  const html = await (await get("/")).text();
+  assert.match(html, /<html[^>]*data-scroll-behavior="smooth"/);
+});

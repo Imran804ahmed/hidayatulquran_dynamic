@@ -27,6 +27,8 @@ export const poppins = Poppins({
   style: ["normal", "italic"],
   variable: "--font-poppins",
   display: "swap",
+  // Only the form success/loading overlays use Poppins: do not preload its 10 files on every page.
+  preload: false,
 });
 
 export const croissantOne = Croissant_One({
@@ -34,6 +36,8 @@ export const croissantOne = Croissant_One({
   weight: "400",
   variable: "--font-croissant-one",
   display: "swap",
+  // Only referenced by a legacy selector; loaded on demand if ever used.
+  preload: false,
 });
 
 /** Class names that declare all font variables; put on <html>. */

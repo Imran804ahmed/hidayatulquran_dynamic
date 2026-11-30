@@ -67,9 +67,9 @@ export default function CoursesPage() {
           <div className="hq-container">
             <h2 id="all-heading" className="hq-visually-hidden">All courses</h2>
             <RevealGroup className={`hq-grid hq-grid--cards ${styles.list}`}>
-              {CATALOG.map((c) => (
+              {CATALOG.map((c, i) => (
                 <li key={c.slug}>
-                  <CourseCard course={c} showRegister />
+                  <CourseCard course={c} showRegister eager={i === 0} />
                 </li>
               ))}
             </RevealGroup>

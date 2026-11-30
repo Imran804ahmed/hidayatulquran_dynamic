@@ -27,7 +27,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
   return (
     // suppressHydrationWarning: browser extensions (e.g. Grammarly) add attributes to <html>/<body>
     // before React hydrates. It only ignores attribute differences on these two elements.
-    <html lang="en" className={fontVariables} suppressHydrationWarning>
+    <html lang="en" className={fontVariables} data-scroll-behavior="smooth" suppressHydrationWarning>
       <body suppressHydrationWarning>
         {/* Without JavaScript, AOS never runs: show the content its CSS hides until animated. */}
         <noscript>
