@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 
-/** Slider settings carried over from the FlexStart template (Swiper 6). */
+/** Slider settings carried over from the FlexStart template. */
 const PRESETS = {
   testimonials: {
     speed: 600,
@@ -64,7 +64,7 @@ export default function Carousel({ preset, className, style, children, ...rest }
   }, [preset]);
 
   return (
-    <div ref={ref} className={`${className} swiper-container`} style={style} {...rest}>
+    <div ref={ref} className={`${className} swiper swiper-container`} style={style} {...rest}>
       {children}
     </div>
   );

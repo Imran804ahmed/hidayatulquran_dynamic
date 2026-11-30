@@ -3,7 +3,7 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
 import "remixicon/fonts/remixicon.css";
 import "aos/dist/aos.css";
-import "swiper/swiper-bundle.min.css";
+import "swiper/css/bundle";
 import "@/styles/site.css";
 import "@/styles/design.css";
 import SiteHeader from "@/components/layout/SiteHeader";
