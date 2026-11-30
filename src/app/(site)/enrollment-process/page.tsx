@@ -94,7 +94,7 @@ export default function Page() {
               </div>
             </div>
             <div className={`hq-enter-art ${styles.headArt}`}>
-              <SiteImage src="/assets/img/ProccessMethod_hidayatulquran_Academy.png" alt="HidayatulQuran Academy enrollment process illustration" className={styles.headImage} loading="eager" sizes="(max-width: 992px) 100vw, 46vw" />
+              <SiteImage src="/assets/img/hidayatulquran_benefits.png" alt="Enrollment steps checklist on a phone with students reading the Quran" className={styles.headImage} loading="eager" sizes="(max-width: 992px) 100vw, 46vw" />
             </div>
           </div>
         </section>

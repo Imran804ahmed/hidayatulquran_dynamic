@@ -42,6 +42,12 @@
   height: auto;
 }
 
+/* The portrait artwork keeps the card at the hero's 3:2 shape; its transparent edges blend with the card. */
+.headImage {
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
+}
+
 /* ---------- Steps ---------- */
 .steps {
   display: grid;
